@@ -1,0 +1,23 @@
+# .NET build artifacts
+bin/
+obj/
+TestResults/
+coverage/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Compiled Bicep ARM templates & local overrides
+infra/*.json
+!infra/bicepconfig.json
+infra/*.local.bicepparam
+
+# macOS metadata
+.DS_Store

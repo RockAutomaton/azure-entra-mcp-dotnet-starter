@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    name: Format, build, and test (.NET 10)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore dependencies
+        run: dotnet restore EntraMcpStarter.slnx
+
+      - name: Verify formatting (dotnet format)
+        run: dotnet format EntraMcpStarter.slnx --verify-no-changes --no-restore
+
+      - name: Build (Release)
+        run: dotnet build EntraMcpStarter.slnx -c Release --no-restore
+
+      - name: Test (xUnit)
+        run: dotnet test EntraMcpStarter.slnx -c Release --no-build --collect:"XPlat Code Coverage"
+
+  bicep:
+    name: Lint and build Bicep
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure Bicep CLI is available
+        run: |
+          if ! command -v az >/dev/null 2>&1 || ! az bicep version >/dev/null 2>&1; then
+            az bicep install
+          fi
+          az bicep version
+
+      - name: Lint and compile Bicep
+        run: |
+          az bicep lint --file infra/modules/acr-pull-role.bicep
+          az bicep lint --file infra/main.bicep
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+          az bicep build-params --file infra/main.bicepparam --stdout > /dev/null
+
+  docker:
+    name: Build container image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: entra-mcp-dotnet-starter:ci

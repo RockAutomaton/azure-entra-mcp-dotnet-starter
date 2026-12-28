@@ -1,0 +1,16 @@
+.git
+.gitignore
+.github
+**/bin
+**/obj
+TestResults
+coverage
+tests
+infra
+scripts
+.env
+.env.*
+.vs
+.vscode
+LICENSE
+.DS_Store

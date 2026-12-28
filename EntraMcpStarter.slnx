@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EntraMcpStarter/EntraMcpStarter.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EntraMcpStarter.Tests/EntraMcpStarter.Tests.csproj" />
+  </Folder>
+</Solution>
