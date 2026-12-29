@@ -159,3 +159,7 @@ ContainerAppConsoleLogs_CL
 
 - Token counts use a deterministic zero-network estimator (~4 chars/token) behind `ITokenCounter`; replace `TokenEstimator` in DI if you need exact model tokenization.
 - License: MIT
+
+## Need This Deployed in Your Azure Tenant?
+
+I build and ship production Entra-secured MCP servers in .NET or Python via **Rock Automaton** — [see fixed-fee sprints & interactive demo →](https://yellow-water-08d0f590f.5.azurestaticapps.net/#services)
