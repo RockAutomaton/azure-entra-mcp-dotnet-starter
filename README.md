@@ -162,4 +162,4 @@ ContainerAppConsoleLogs_CL
 
 ## Need This Deployed in Your Azure Tenant?
 
-I build and ship production Entra-secured MCP servers in .NET or Python via **Rock Automaton** — [see fixed-fee sprints & interactive demo →](https://yellow-water-08d0f590f.5.azurestaticapps.net/#services)
+Try the interactive Entra MCP Auth & Audit Log Pipeline demo (C#/.NET & Python) at [www.rockautomaton.com/tools#mcp](https://www.rockautomaton.com/tools#mcp).
